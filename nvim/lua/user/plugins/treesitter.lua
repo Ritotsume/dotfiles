@@ -1,137 +1,120 @@
 -- Syntax highlighting
+--
+-- Usa o branch `main` do nvim-treesitter (o `master` está congelado e não
+-- suporta Neovim 0.12). Requer `tree-sitter-cli` >= 0.26.1, `tar`, `curl` e
+-- um compilador C no PATH.
+
+local parsers = {
+  'arduino',
+  'bash',
+  'blade',
+  'comment',
+  'css',
+  'diff',
+  'dockerfile',
+  'git_config',
+  'git_rebase',
+  'gitattributes',
+  'gitcommit',
+  'gitignore',
+  'go',
+  'html',
+  'http',
+  'ini',
+  'javascript',
+  'json', -- também atende o filetype jsonc (o parser jsonc foi removido)
+  'lua',
+  'make',
+  'markdown',
+  'markdown_inline', -- usado pelo hover (K) do LSP
+  'passwd',
+  'php',
+  'php_only',
+  'phpdoc',
+  'python',
+  'regex',
+  'ruby',
+  'rust',
+  'sql',
+  'svelte',
+  'typescript',
+  'vim',
+  'vimdoc',
+  'vue',
+  'xml',
+  'yaml',
+}
 
 return {
-  'nvim-treesitter/nvim-treesitter',
-  event = 'VeryLazy',
-  build = function()
-    require('nvim-treesitter.install').update({ with_sync = true })
-  end,
-  dependencies = {
-    { 'nvim-treesitter/playground', cmd = "TSPlaygroundToggle" },
-    {
-      'JoosepAlviste/nvim-ts-context-commentstring',
-      opts = {
-        languages = {
-          php_only = '// %s',
-          php = '// %s',
-          -- blade = '{{-- %s --}}',
-          -- blade = {
-          --   __default = '{{-- %s --}}',
-          --   html = '{{-- %s --}}',
-          --   blade = '{{-- %s --}}',
-          --   php = '// %s',
-          --   php_only = '// %s',
-          -- }
+  {
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false, -- o branch main não suporta lazy-loading
+    build = ':TSUpdate',
+    config = function()
+      vim.filetype.add({
+        pattern = {
+          ['.*%.blade%.php'] = 'blade',
         },
-        custom_calculation = function (node, language_tree)
-          -- print(language_tree:lang())
-          -- print(node:type())
-          print(vim.bo.filetype)
-          print(language_tree._lang)
-          print('----')
-          if vim.bo.filetype == 'blade' then
-            if language_tree._lang == 'html' then
-              return '{{-- %s --}}'
-            else
-              return '// %s'
-            end
+      })
+
+      require('nvim-treesitter').install(parsers)
+
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('user_treesitter', { clear = true }),
+        callback = function(args)
+          -- Highlight (só inicia se houver parser para o filetype)
+          if not pcall(vim.treesitter.start, args.buf) then
+            return
           end
-          -- if vim.bo.filetype == 'blade' and language_tree._lang ~= 'javascript' and language_tree._lang ~= 'php' then
-          --   return '{{-- %s --}}'
-          -- end
+
+          -- Indentação (experimental no branch main); yaml fica de fora
+          if vim.bo[args.buf].filetype ~= 'yaml' then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
         end,
-      },
-    },
-    'nvim-treesitter/nvim-treesitter-textobjects',
+      })
+    end,
   },
-  main = 'nvim-treesitter.configs',
-  opts = {
-    ensure_installed = {
-      'arduino',
-      'bash',
-      'blade',
-      'comment',
-      'css',
-      'diff',
-      'dockerfile',
-      'git_config',
-      'git_rebase',
-      'gitattributes',
-      'gitcommit',
-      'gitignore',
-      'go',
-      'html',
-      'http',
-      'ini',
-      'javascript',
-      'json',
-      'jsonc',
-      'lua',
-      'make',
-      'markdown',
-      'passwd',
-      'php',
-      'php_only',
-      'phpdoc',
-      'python',
-      'regex',
-      'ruby',
-      'rust',
-      'sql',
-      'svelte',
-      'typescript',
-      'vim',
-      'vue',
-      'xml',
-      'yaml',
-    },
-    auto_install = true,
-    highlight = {
-      enable = true,
-      additional_vim_regex_highlighting = false,
-      -- Desativa o conceal que está quebrando o hover
-      disable = function(lang, buf)
-        return lang == "php" and vim.bo[buf].filetype == "php"
+
+  {
+    'nvim-treesitter/nvim-treesitter-textobjects',
+    branch = 'main',
+    event = 'VeryLazy',
+    config = function()
+      require('nvim-treesitter-textobjects').setup({
+        select = { lookahead = true },
+      })
+
+      local select = function(query)
+        return function()
+          require('nvim-treesitter-textobjects.select').select_textobject(query, 'textobjects')
+        end
+      end
+
+      vim.keymap.set({ 'x', 'o' }, 'if', select('@function.inner'))
+      vim.keymap.set({ 'x', 'o' }, 'af', select('@function.outer'))
+      vim.keymap.set({ 'x', 'o' }, 'ia', select('@parameter.inner'))
+      vim.keymap.set({ 'x', 'o' }, 'aa', select('@parameter.outer'))
+    end,
+  },
+
+  {
+    'JoosepAlviste/nvim-ts-context-commentstring',
+    event = 'VeryLazy',
+    opts = {
+      languages = {
+        php_only = '// %s',
+        php = '// %s',
+      },
+      custom_calculation = function(_, language_tree)
+        if vim.bo.filetype == 'blade' then
+          if language_tree:lang() == 'html' then
+            return '{{-- %s --}}'
+          end
+          return '// %s'
+        end
       end,
     },
-    indent = {
-      enable = true,
-      disable = { "yaml" }
-    },
-    rainbow = {
-      enable = true,
-    },
-    textobjects = {
-      select = {
-        enable = true,
-        lookahead = true,
-        keymaps = {
-          ['if'] = '@function.inner',
-          ['af'] = '@function.outer',
-          ['ia'] = '@parameter.inner',
-          ['aa'] = '@parameter.outer',
-        },
-      },
-    },
   },
-  config = function (_, opts)
-    local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
-
-    parser_config.blade = {
-      install_info = {
-        url = "https://github.com/EmranMR/tree-sitter-blade",
-        files = {"src/parser.c"},
-        branch = "main",
-      },
-      filetype = "blade"
-    }
-
-    vim.filetype.add({
-      pattern = {
-        ['.*%.blade%.php'] = 'blade',
-      },
-    })
-
-    require('nvim-treesitter.configs').setup(opts)
-  end,
 }
