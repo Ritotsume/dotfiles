@@ -1,4 +1,4 @@
--- Language Server Protocol
+-- Language Server Protocol (atualizado)
 
 return {
   'neovim/nvim-lspconfig',
@@ -7,222 +7,98 @@ return {
     'williamboman/mason.nvim',
     'williamboman/mason-lspconfig.nvim',
     'b0o/schemastore.nvim',
-    -- { 'nvimtools/none-ls.nvim', dependencies = 'nvim-lua/plenary.nvim' },
-    -- 'jayp0521/mason-null-ls.nvim',
   },
   config = function()
-    -- Setup Mason to automatically install LSP servers
     require('mason').setup({
-      ui = {
-        height = 0.8,
-      },
+      ui = { height = 0.8 },
     })
-    require('mason-lspconfig').setup({ automatic_installation = true })
 
-    local capabilities = require('cmp_nvim_lsp').default_capabilities(vim.lsp.protocol.make_client_capabilities())
+    require('mason-lspconfig').setup({
+      ensure_installed = {
+        'intelephense',
+        'vtsls',
+        'tailwindcss',
+        'jsonls',
+        'lua_ls',
+      },
+      automatic_enable = false,
+    })
+
+    local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
     -- PHP
-    require('lspconfig').intelephense.setup({
-      commands = {
-        IntelephenseIndex = {
-          function()
-            vim.lsp.buf.execute_command({ command = 'intelephense.index.workspace' })
-          end,
-        },
-      },
-      on_attach = function(client, bufnr)
-        -- client.server_capabilities.documentFormattingProvider = false
-        -- client.server_capabilities.documentRangeFormattingProvider = false
-        -- if client.server_capabilities.inlayHintProvider then
-        --   vim.lsp.buf.inlay_hint(bufnr, true)
-        -- end
-      end,
-      capabilities = capabilities
-    })
-
-    -- require('lspconfig').phpactor.setup({
-    --   capabilities = capabilities,
-    --   on_attach = function(client, bufnr)
-    --     client.server_capabilities.completionProvider = false
-    --     client.server_capabilities.hoverProvider = false
-    --     client.server_capabilities.implementationProvider = false
-    --     client.server_capabilities.referencesProvider = false
-    --     client.server_capabilities.renameProvider = false
-    --     client.server_capabilities.selectionRangeProvider = false
-    --     client.server_capabilities.signatureHelpProvider = false
-    --     client.server_capabilities.typeDefinitionProvider = false
-    --     client.server_capabilities.workspaceSymbolProvider = false
-    --     client.server_capabilities.definitionProvider = false
-    --     client.server_capabilities.documentHighlightProvider = false
-    --     client.server_capabilities.documentSymbolProvider = false
-    --     client.server_capabilities.documentFormattingProvider = false
-    --     client.server_capabilities.documentRangeFormattingProvider = false
-    --   end,
-    --   init_options = {
-    --     ["language_server_phpstan.enabled"] = false,
-    --     ["language_server_psalm.enabled"] = false,
-    --   },
-    --   handlers = {
-    --     ['textDocument/publishDiagnostics'] = function() end
-    --   }
-    -- })
-
-    -- Vue, JavaScript, TypeScript
-    require('lspconfig').volar.setup({
-      on_attach = function(client, bufnr)
-        client.server_capabilities.documentFormattingProvider = false
-        client.server_capabilities.documentRangeFormattingProvider = false
-        -- if client.server_capabilities.inlayHintProvider then
-        --   vim.lsp.buf.inlay_hint(bufnr, true)
-        -- end
-      end,
+    vim.lsp.enable('intelephense')
+    vim.lsp.config('intelephense', {
       capabilities = capabilities,
     })
 
-    require('lspconfig').ts_ls.setup({
-      init_options = {
-        plugins = {
-          {
-            name = "@vue/typescript-plugin",
-            location = "/usr/local/lib/node_modules/@vue/typescript-plugin",
-            languages = {"javascript", "typescript", "vue"},
+    -- Vue / JS / TS (usando vtsls)
+    local vue_language_server_path = vim.fn.expand('$MASON/packages/vue-language-server/node_modules/@vue/language-server')
+    local tsserver_filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' }
+
+    local vue_plugin = {
+      name = '@vue/typescript-plugin',
+      location = vue_language_server_path,
+      languages = { 'vue' },
+      configNamespace = 'typescript',
+    }
+
+    vim.lsp.config('vtsls', {
+      capabilities = capabilities,
+      settings = {
+        vtsls = {
+          tsserver = {
+            globalPlugins = { vue_plugin },
           },
         },
       },
-      filetypes = {
-        "javascript",
-        "javascriptreact",
-        "javascript.jsx",
-        "typescript",
-        "typescriptreact",
-        "typescript.tsx",
-        "vue",
-      },
+      filetypes = tsserver_filetypes,
     })
+    vim.lsp.enable('vtsls')
 
-    -- Tailwind CSS
-    require('lspconfig').tailwindcss.setup({ capabilities = capabilities })
+    -- Tailwind
+    vim.lsp.enable('tailwindcss')
+    vim.lsp.config('tailwindcss', { capabilities = capabilities })
 
     -- JSON
-    require('lspconfig').jsonls.setup({
+    vim.lsp.enable('jsonls')
+    vim.lsp.config('jsonls', {
       capabilities = capabilities,
       settings = {
         json = {
           schemas = require('schemastore').json.schemas(),
+          validate = { enable = true },
         },
       },
     })
 
     -- Lua
-    require('lspconfig').lua_ls.setup({
-      settings = {
-        Lua = {
+    vim.lsp.enable('lua_ls')
+    vim.lsp.config('lua_ls', {
+      capabilities = capabilities,
+      on_init = function(client)
+        if client.workspace_folders then
+          local path = client.workspace_folders[1].name
+          if path ~= vim.fn.stdpath('config') and (vim.uv.fs_stat(path .. '/.luarc.json') or vim.uv.fs_stat(path .. '/.luarc.jsonc')) then
+            return
+          end
+        end
+        client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua or {}, {
           runtime = { version = 'LuaJIT' },
-          workspace = {
-            checkThirdParty = false,
-            library = {
-              '${3rd}/luv/library',
-              unpack(vim.api.nvim_get_runtime_file('', true)),
-            },
-          }
-        }
-      }
+          workspace = { checkThirdParty = false, library = { vim.env.VIMRUNTIME } },
+        })
+      end,
+      settings = { Lua = {} },
     })
 
-    -- require('lspconfig').eslint.setup({
-    --   capabilities = capabilities,
-    --   on_attach = function(client, bufnr)
-    --     vim.api.nvim_create_autocmd("BufWritePre", {
-    --       buffer = bufnr,
-    --       command = "EslintFixAll",
-    --     })
-    --   end,
-    --   handlers = {
-    --     ['textDocument/publishDiagnostics'] = function() end
-    --   }
-    -- })
-
-    -- null-ls
-    -- local null_ls = require('null-ls')
-    -- local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
-    -- null_ls.setup({
-    --   temp_dir = '/tmp',
-    --   sources = {
-    --     -- null_ls.builtins.diagnostics.eslint_d.with({
-    --     --   condition = function(utils)
-    --     --     return utils.root_has_file({ '.eslintrc.js' })
-    --     --   end,
-    --     -- }),
-    --     -- null_ls.builtins.diagnostics.phpstan, -- TODO: Only if config file
-    --     null_ls.builtins.diagnostics.trail_space.with({ disabled_filetypes = { 'NvimTree' } }),
-    --     -- null_ls.builtins.formatting.eslint_d.with({
-    --     --   condition = function(utils)
-    --     --     return utils.root_has_file({ '.eslintrc.js', '.eslintrc.json' })
-    --     --   end,
-    --     -- }),
-    --     null_ls.builtins.formatting.pint.with({
-    --       condition = function(utils)
-    --         return utils.root_has_file({ 'vendor/bin/pint' })
-    --       end,
-    --     }),
-    --     -- null_ls.builtins.formatting.prettier.with({
-    --     --   condition = function(utils)
-    --     --     return utils.root_has_file({ '.prettierrc', '.prettierrc.json', '.prettierrc.yml', '.prettierrc.js', 'prettier.config.js' })
-    --     --   end,
-    --     -- }),
-    --   },
-    --   on_attach = function(client, bufnr)
-    --     if client.supports_method("textDocument/formatting") then
-    --       vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
-    --       vim.api.nvim_create_autocmd("BufWritePre", {
-    --         group = augroup,
-    --         buffer = bufnr,
-    --         callback = function()
-    --           vim.lsp.buf.format({
-    --             filter = function(client)
-    --               return client.name == "null-ls"
-    --             end,
-    --             bufnr = bufnr,
-    --             timeout_ms = 5000
-    --           })
-    --         end,
-    --       })
-    --     end
-    --   end,
-    -- })
-
-    -- require('mason-null-ls').setup({ automatic_installation = true })
-
-    -- Keymaps
-    vim.keymap.set('n', '<Leader>d', '<cmd>lua vim.diagnostic.open_float()<CR>')
-    vim.keymap.set('n', 'gd', ':Telescope lsp_definitions<CR>')
-    vim.keymap.set('n', 'ga', '<cmd>lua vim.lsp.buf.code_action()<CR>')
-    vim.keymap.set('n', 'gi', ':Telescope lsp_implementations<CR>')
-    vim.keymap.set('n', 'gr', ':Telescope lsp_references<CR>')
-    vim.keymap.set('n', '<Leader>lr', ':LspRestart<CR>', { silent = true })
-    vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<CR>')
-    vim.keymap.set('n', '<Leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>')
-
-    -- Commands
-    -- vim.api.nvim_create_user_command('Format', function() vim.lsp.buf.format({
-    --   filter = function(client)
-    --     return client.name == "null-ls"
-    --   end,
-    --   timeout_ms = 5000
-    -- }) end, {})
-
-    -- Diagnostic configuration
-    vim.diagnostic.config({
-      virtual_text = false,
-      float = {
-        source = true,
-      }
-    })
-
-    -- Sign configuration
-    vim.fn.sign_define('DiagnosticSignError', { text = '', texthl = 'DiagnosticSignError' })
-    vim.fn.sign_define('DiagnosticSignWarn', { text = '', texthl = 'DiagnosticSignWarn' })
-    vim.fn.sign_define('DiagnosticSignInfo', { text = '', texthl = 'DiagnosticSignInfo' })
-    vim.fn.sign_define('DiagnosticSignHint', { text = '', texthl = 'DiagnosticSignHint' })
+    -- Keymaps LSP (podem ser simplificados depois)
+    -- Keymaps LSP (versão mais robusta)
+    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
+    vim.keymap.set('n', 'gr', vim.lsp.buf.references, { desc = 'Go to references' })
+    vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, { desc = 'Go to implementation' })
+    vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'Hover' })
+    vim.keymap.set('n', '<Leader>rn', vim.lsp.buf.rename, { desc = 'Rename' })
+    vim.keymap.set('n', 'ga', vim.lsp.buf.code_action, { desc = 'Code action' })
+    vim.keymap.set('n', '<Leader>d', vim.diagnostic.open_float, { desc = 'Diagnostics' })
   end,
 }

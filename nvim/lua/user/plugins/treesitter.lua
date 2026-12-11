@@ -88,6 +88,11 @@ return {
     auto_install = true,
     highlight = {
       enable = true,
+      additional_vim_regex_highlighting = false,
+      -- Desativa o conceal que está quebrando o hover
+      disable = function(lang, buf)
+        return lang == "php" and vim.bo[buf].filetype == "php"
+      end,
     },
     indent = {
       enable = true,
