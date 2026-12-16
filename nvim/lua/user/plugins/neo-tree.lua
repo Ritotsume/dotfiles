@@ -23,12 +23,8 @@ return {
         },
         highlights = {
           statusline = {
-            focused = {
-              bg = '#9d7cd8',
-            },
-            unfocused = {
-              bg = '#9d7cd8',
-            },
+            focused = { fg = '#08090b', bg = '#38d6ff', bold = true }, -- ciano do orbita
+            unfocused = { fg = '#08090b', bg = '#2ee6c5', bold = true }, -- teal do orbita
           },
         },
       },
@@ -43,16 +39,22 @@ return {
       "git_status",
       "document_symbols",
     },
+    -- Abas no topo da árvore. Troque com < e > (ou clique).
+    -- Cores: grupos NeoTreeTab* (definidos pelo tema orbita).
     source_selector = {
       winbar = true,
       statusline = false,
-      separator = { left = "", right= "" },
+      sources = {
+        { source = 'filesystem', display_name = '󰉋 Files' },
+        { source = 'buffers', display_name = '󰓩 Buffers' },
+        { source = 'git_status', display_name = '\u{e702} Git' },
+      },
+      tabs_layout = 'active',   -- a aba ativa ganha o espaço; as outras encolhem
+      content_layout = 'center',
+      padding = 1,
+      separator = { left = '\u{e0ba}', right = '\u{e0bc}' }, -- placas inclinadas, como na statusline
       show_separator_on_edge = true,
-      highlight_tab = "SidebarTabInactive",
-      highlight_tab_active = "SidebarTabActive",
-      highlight_background = "StatusLine",
-      highlight_separator = "SidebarTabInactiveSeparator",
-      highlight_separator_active = "SidebarTabActiveSeparator",
+      highlight_background = 'NeoTreeTabBackground',
     },
     event_handlers = {
       {
