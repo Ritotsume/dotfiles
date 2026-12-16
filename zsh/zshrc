@@ -11,8 +11,8 @@ source $ZSH/oh-my-zsh.sh
 # Configuration
 #--------------------------------------------------------------------------
 
-# Pasta dos projetos (usada também pelo scripts/t).
-export PROJECTS_DIR=$HOME/projects
+# Pasta dos projetos (usada também pelo scripts/t). Para outra pasta, defina no ~/.zshenv.
+export PROJECTS_DIR=${PROJECTS_DIR:-$HOME/projects}
 
 # ./vendor/bin fica no fim: binários de um repositório não sobrepõem comandos do sistema.
 # As entradas do Android só existem quando ANDROID_HOME está definido.
