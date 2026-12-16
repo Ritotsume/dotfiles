@@ -1,8 +1,7 @@
--- Color scheme (tema próprio, em themes/orbita.nvim)
+-- Color scheme
 
 return {
-  dir = vim.fn.stdpath('config') .. '/themes/orbita.nvim',
-  name = 'orbita',
+  'Ritotsume/orbita.nvim',
   lazy = false,
   priority = 1000, -- carrega antes dos outros plugins
   opts = {
