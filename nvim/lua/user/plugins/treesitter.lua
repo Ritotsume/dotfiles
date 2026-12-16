@@ -68,6 +68,10 @@ return {
             return
           end
 
+          -- Folds via treesitter
+          vim.wo[0][0].foldmethod = 'expr'
+          vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+
           -- Indentação (experimental no branch main); yaml fica de fora
           if vim.bo[args.buf].filetype ~= 'yaml' then
             vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -96,6 +100,15 @@ return {
       vim.keymap.set({ 'x', 'o' }, 'af', select('@function.outer'))
       vim.keymap.set({ 'x', 'o' }, 'ia', select('@parameter.inner'))
       vim.keymap.set({ 'x', 'o' }, 'aa', select('@parameter.outer'))
+      vim.keymap.set({ 'x', 'o' }, 'ic', select('@class.inner'))
+      vim.keymap.set({ 'x', 'o' }, 'ac', select('@class.outer'))
+
+      -- ]m / [m: próximo / anterior início de função ou método
+      local move = require('nvim-treesitter-textobjects.move')
+      vim.keymap.set({ 'n', 'x', 'o' }, ']m', function() move.goto_next_start('@function.outer', 'textobjects') end,
+        { desc = 'Próxima função' })
+      vim.keymap.set({ 'n', 'x', 'o' }, '[m', function() move.goto_previous_start('@function.outer', 'textobjects') end,
+        { desc = 'Função anterior' })
     end,
   },
 

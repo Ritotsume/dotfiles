@@ -1,59 +1,88 @@
+-- Atalhos gerais (sem dependência de plugin).
+-- Atalhos de plugins ficam no spec de cada plugin, em lua/user/plugins/.
+-- Lista completa e organizada: KEYMAPS.md (ou <Space> e espere: which-key).
+
 -- Space is my leader.
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+local map = vim.keymap.set
+
 -- Clear search highlighting.
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+map('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
--- Close all open buffers.
-vim.keymap.set('n', '<leader>Q', ':bufdo bdelete<CR>')
-
--- Diagnostics.
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous [d]iagnostic' })
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'Go to next [d]iagnostic' })
+-- Diagnósticos: [d / ]d / [D / ]D e <C-w>d já são nativos no Neovim 0.11+.
+map('n', '<leader>d', vim.diagnostic.open_float, { desc = 'Diagnóstico da linha' })
+map('n', '<leader>D', vim.diagnostic.setloclist, { desc = 'Diagnósticos do buffer (loclist)' })
 
 -- Allow gf to open non-existent files.
-vim.keymap.set('', 'gf', ':edit <cfile><CR>')
+map('', 'gf', ':edit <cfile><CR>')
 
 -- Reselect visual selection after indenting.
-vim.keymap.set('v', '<', '<gv')
-vim.keymap.set('v', '>', '>gv')
+map('v', '<', '<gv')
+map('v', '>', '>gv')
 
 -- Maintain the cursor position when yanking a visual selection.
 -- http://ddrscott.github.io/blog/2016/yank-without-jank/
-vim.keymap.set('v', 'y', 'myy`y')
-vim.keymap.set('v', 'Y', 'myY`y')
+map('v', 'y', 'myy`y')
+map('v', 'Y', 'myY`y')
 
 -- When text is wrapped, move by terminal rows, not lines, unless a count is provided.
-vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true })
-vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true })
+map('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true })
+map('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true })
 
 -- Paste replace visual selection without copying it.
-vim.keymap.set('v', 'p', '"_dP')
+map('v', 'p', '"_dP')
 
--- Reselect pasted text
--- vim.keymap.set('n', 'p', 'p`[v`]')
+-- Mantém o resultado da busca no centro da tela (e abre folds).
+map('n', 'n', 'nzzzv', { desc = 'Próximo resultado (centralizado)' })
+map('n', 'N', 'Nzzzv', { desc = 'Resultado anterior (centralizado)' })
+
+-- J sem mover o cursor para o fim da linha.
+map('n', 'J', 'mzJ`z', { desc = 'Juntar linhas (cursor fixo)' })
 
 -- Easy insertion of a trailing ; or , from insert mode.
-vim.keymap.set('i', ';;', '<Esc>A;<Esc>')
-vim.keymap.set('i', ',,', '<Esc>A,<Esc>')
+map('i', ';;', '<Esc>A;<Esc>')
+map('i', ',,', '<Esc>A,<Esc>')
 
--- Open the current file in the default program (on Mac this should just be just `open`).
-vim.keymap.set('n', '<leader>x', ':!xdg-open %<cr><cr>')
+-- Abre o arquivo atual no programa padrão (vim.ui.open trata espaços no caminho).
+map('n', '<leader>x', function() vim.ui.open(vim.fn.expand('%:p')) end, { desc = 'Abrir no programa padrão' })
 
 -- Disable annoying command line thing.
-vim.keymap.set('n', 'q:', ':q<CR>')
+map('n', 'q:', ':q<CR>')
+
+-- Sai do modo terminal com Esc duplo.
+map('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Sair do modo terminal' })
 
 -- Resize with arrows.
-vim.keymap.set('n', '<C-Up>', ':resize +2<CR>')
-vim.keymap.set('n', '<C-Down>', ':resize -2<CR>')
-vim.keymap.set('n', '<C-Left>', ':vertical resize -2<CR>')
-vim.keymap.set('n', '<C-Right>', ':vertical resize +2<CR>')
+map('n', '<C-Up>', ':resize +2<CR>')
+map('n', '<C-Down>', ':resize -2<CR>')
+map('n', '<C-Left>', ':vertical resize -2<CR>')
+map('n', '<C-Right>', ':vertical resize +2<CR>')
 
 -- Move text up and down
-vim.keymap.set('i', '<A-j>', '<Esc>:move .+1<CR>==gi')
-vim.keymap.set('i', '<A-k>', '<Esc>:move .-2<CR>==gi')
-vim.keymap.set('n', '<A-j>', ':move .+1<CR>==')
-vim.keymap.set('n', '<A-k>', ':move .-2<CR>==')
-vim.keymap.set('v', '<A-j>', ":move '>+1<CR>gv=gv")
-vim.keymap.set('v', '<A-k>', ":move '<-2<CR>gv=gv")
+map('i', '<A-j>', '<Esc>:move .+1<CR>==gi')
+map('i', '<A-k>', '<Esc>:move .-2<CR>==gi')
+map('n', '<A-j>', ':move .+1<CR>==')
+map('n', '<A-k>', ':move .-2<CR>==')
+map('v', '<A-j>', ":move '>+1<CR>gv=gv")
+map('v', '<A-k>', ":move '<-2<CR>gv=gv")
+
+-- Toggles que o vim-unimpaired não cobre (ele já dá yos, yow, yor, yon, yoh...).
+map('n', '<leader>ud', function()
+  local cfg = vim.diagnostic.config() or {}
+  local lines = not cfg.virtual_lines
+  vim.diagnostic.config({
+    virtual_lines = lines and { current_line = true } or false,
+    virtual_text = not lines,
+  })
+end, { desc = 'Diagnóstico: texto ↔ linhas virtuais' })
+
+map('n', '<leader>uh', function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end, { desc = 'Inlay hints (buffer)' })
+
+map('n', '<leader>uf', function()
+  vim.g.disable_autoformat = not vim.g.disable_autoformat
+  vim.notify('Formatar ao salvar: ' .. (vim.g.disable_autoformat and 'OFF' or 'ON'))
+end, { desc = 'Formatar ao salvar (on/off)' })

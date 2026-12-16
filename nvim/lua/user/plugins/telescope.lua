@@ -10,9 +10,9 @@ return {
     { 'nvim-telescope/telescope-fzf-native.nvim', build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release' },
   },
   keys = {
-    { '<leader>f', function() require('telescope.builtin').find_files() end },
-    { '<leader>F', function() require('telescope.builtin').find_files({ no_ignore = true, prompt_title = 'All Files' }) end },
-    { '<leader>b', function() require('telescope.builtin').buffers() end },
+    { '<leader>f', function() require('telescope.builtin').find_files() end, desc = 'Buscar arquivo' },
+    { '<leader>F', function() require('telescope.builtin').find_files({ no_ignore = true, prompt_title = 'All Files' }) end, desc = 'Buscar arquivo (inclui ignorados)' },
+    { '<leader>b', function() require('telescope.builtin').buffers() end, desc = 'Buffers abertos' },
     { '<leader>g', function() require('telescope').extensions.live_grep_args.live_grep_args({
       prompt_title = 'Grep Project',
       vimgrep_arguments = {
@@ -27,7 +27,7 @@ return {
         "--column",
         "--smart-case",
       }
-    }) end },
+    }) end, desc = 'Grep no projeto' },
     { '<leader>G', function() require('telescope').extensions.live_grep_args.live_grep_args({
       prompt_title = 'Grep All Files',
       vimgrep_arguments = {
@@ -43,9 +43,22 @@ return {
         "--column",
         "--smart-case",
       },
-    }) end },
-    { '<leader>h', function() require('telescope.builtin').help_tags() end },
-    { '<leader>s', function() require('telescope.builtin').lsp_document_symbols() end },
+    }) end, desc = 'Grep (inclui ignorados)' },
+    -- <leader>s = [s]earch
+    { '<leader>ss', function() require('telescope.builtin').lsp_document_symbols() end, desc = 'Símbolos do arquivo' },
+    { '<leader>sS', function() require('telescope.builtin').lsp_dynamic_workspace_symbols() end, desc = 'Símbolos do projeto (classes, métodos)' },
+    { '<leader>sw', function() require('telescope.builtin').grep_string() end, mode = { 'n', 'x' }, desc = 'Grep da palavra/seleção' },
+    { '<leader>s/', function() require('telescope.builtin').current_buffer_fuzzy_find() end, desc = 'Buscar no buffer' },
+    { '<leader>sr', function() require('telescope.builtin').resume() end, desc = 'Retomar última busca' },
+    { '<leader>so', function() require('telescope.builtin').oldfiles({ only_cwd = true }) end, desc = 'Arquivos recentes (projeto)' },
+    { '<leader>sd', function() require('telescope.builtin').diagnostics() end, desc = 'Diagnósticos do projeto' },
+    { '<leader>sh', function() require('telescope.builtin').help_tags() end, desc = 'Help' },
+    { '<leader>sk', function() require('telescope.builtin').keymaps() end, desc = 'Atalhos' },
+    { '<leader>sc', function() require('telescope.builtin').commands() end, desc = 'Comandos' },
+    { '<leader>sq', function() require('telescope.builtin').quickfix() end, desc = 'Quickfix' },
+    { '<leader>hs', function() require('telescope.builtin').git_status() end, desc = 'Arquivos alterados (git status)' },
+    { '<leader>hl', function() require('telescope.builtin').git_bcommits() end, desc = 'Commits do arquivo' },
+    { 'z=', function() require('telescope.builtin').spell_suggest() end, desc = 'Sugestões de ortografia' },
   },
   config = function ()
     local actions = require('telescope.actions')

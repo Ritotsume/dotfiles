@@ -1,19 +1,25 @@
--- Show pending keybinds
+-- Mostra os atalhos disponíveis ao apertar um prefixo (<Space>, g, [, ], z, yo...).
+-- Os nomes vêm do `desc` de cada keymap; aqui só nomeamos os grupos.
 
 return {
   'folke/which-key.nvim',
-  enabled = false,
-  event = 'VimEnter', -- Sets the loading event to 'VimEnter'
-  config = function() -- This is the function that runs, AFTER loading
-    require('which-key').setup()
-
-    -- Document existing key chains
-    require('which-key').register {
-      ['<leader>c'] = { name = '[C]ode', _ = 'which_key_ignore' },
-      ['<leader>d'] = { name = '[D]ocument', _ = 'which_key_ignore' },
-      ['<leader>r'] = { name = '[R]ename', _ = 'which_key_ignore' },
-      ['<leader>s'] = { name = '[S]earch', _ = 'which_key_ignore' },
-      ['<leader>w'] = { name = '[W]orkspace', _ = 'which_key_ignore' },
-    }
-  end,
+  event = 'VeryLazy',
+  opts = {
+    preset = 'helix',
+    delay = 300,
+    spec = {
+      { '<leader>c', group = 'código' },
+      { '<leader>h', group = 'git / hunks' },
+      { '<leader>p', group = 'phpactor' },
+      { '<leader>s', group = 'buscar' },
+      { '<leader>t', group = 'testes' },
+      { '<leader>u', group = 'toggles' },
+      { '<leader>w', proxy = '<C-w>', group = 'janelas' },
+      { 'gr', group = 'LSP' },
+      { 'yo', group = 'toggles (unimpaired)' },
+    },
+  },
+  keys = {
+    { '<leader>?', function() require('which-key').show({ global = false }) end, desc = 'Atalhos deste buffer' },
+  },
 }

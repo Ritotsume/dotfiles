@@ -4,7 +4,7 @@ return {
   'nvim-neo-tree/neo-tree.nvim',
   cmd = 'Neotree',
   keys = {
-    { '<leader>n', ':Neotree reveal toggle<CR>' },
+    { '<leader>n', ':Neotree reveal toggle<CR>', desc = 'Árvore de arquivos' },
   },
   dependencies = {
     "nvim-lua/plenary.nvim",

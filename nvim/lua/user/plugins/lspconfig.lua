@@ -91,14 +91,31 @@ return {
       settings = { Lua = {} },
     })
 
-    -- Keymaps LSP (podem ser simplificados depois)
-    -- Keymaps LSP (versão mais robusta)
-    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
-    vim.keymap.set('n', 'gr', vim.lsp.buf.references, { desc = 'Go to references' })
-    vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, { desc = 'Go to implementation' })
-    vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'Hover' })
-    vim.keymap.set('n', '<Leader>rn', vim.lsp.buf.rename, { desc = 'Rename' })
-    vim.keymap.set('n', 'ga', vim.lsp.buf.code_action, { desc = 'Code action' })
-    vim.keymap.set('n', '<Leader>d', vim.diagnostic.open_float, { desc = 'Diagnostics' })
+    -- Keymaps LSP: só nos buffers com LSP ativo.
+    --
+    -- O Neovim 0.11+ já define grn (rename), gra (code action), grr (references),
+    -- gri (implementation), grt (type definition), gO (symbols) e <C-s> (signature
+    -- help, insert). Aqui só trocamos alguns pela UI do Telescope e mantemos gd/ga.
+    -- Um `gr` próprio NÃO deve existir: ele faria todos os gr* esperarem o timeout.
+    vim.api.nvim_create_autocmd('LspAttach', {
+      group = vim.api.nvim_create_augroup('user_lsp_keymaps', { clear = true }),
+      callback = function(args)
+        local map = function(mode, lhs, rhs, desc)
+          vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, desc = desc })
+        end
+        local tb = function(picker)
+          return function() require('telescope.builtin')[picker]() end
+        end
+
+        map('n', 'gd', tb('lsp_definitions'), 'Ir para definição')
+        map('n', 'gD', vim.lsp.buf.declaration, 'Ir para declaração')
+        map('n', 'grr', tb('lsp_references'), 'Referências')
+        map('n', 'gri', tb('lsp_implementations'), 'Implementações')
+        map('n', 'grt', tb('lsp_type_definitions'), 'Definição do tipo')
+        map('n', 'K', function() vim.lsp.buf.hover({ border = 'rounded' }) end, 'Hover')
+        map({ 'n', 'x' }, 'ga', vim.lsp.buf.code_action, 'Code action')
+        map('n', '<leader>rn', vim.lsp.buf.rename, 'Renomear símbolo')
+      end,
+    })
   end,
 }
