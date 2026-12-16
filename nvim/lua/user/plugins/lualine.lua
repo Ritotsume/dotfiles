@@ -117,6 +117,14 @@ return {
     -- Atualiza na hora ao começar/parar de gravar macro.
     vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, { group = group, callback = refresh })
     vim.api.nvim_create_autocmd('LspProgress', { group = group, callback = on_lsp_progress })
+    -- Servidor que cai no meio de uma indexação nunca manda o 'end'.
+    vim.api.nvim_create_autocmd('LspDetach', {
+      group = group,
+      callback = function(ev)
+        lsp_progress[ev.data.client_id] = nil
+        refresh()
+      end,
+    })
     vim.api.nvim_create_autocmd({ 'BufEnter', 'FileType', 'LspAttach', 'LspDetach' }, {
       group = group,
       callback = function() for _, clear in ipairs(caches) do clear() end end,

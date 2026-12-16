@@ -7,6 +7,10 @@ local inactiveBg = {
 return {
   'akinsho/bufferline.nvim',
   dependencies = 'nvim-tree/nvim-web-devicons',
+  lazy = false, -- `keys` tornaria o plugin lazy e as abas só apareceriam após o atalho
+  keys = {
+    { '<Leader>o', '<cmd>BufferLineCloseOthers<CR>', desc = 'Fechar os outros buffers' },
+  },
   opts = {
     options = {
       indicator = {

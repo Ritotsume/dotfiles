@@ -17,6 +17,7 @@ return {
       ensure_installed = {
         'intelephense',
         'vtsls',
+        'vue_ls', -- fornece o @vue/typescript-plugin usado pelo vtsls
         'tailwindcss',
         'jsonls',
         'lua_ls',
@@ -24,13 +25,14 @@ return {
       automatic_enable = false,
     })
 
-    local capabilities = require('cmp_nvim_lsp').default_capabilities()
+    -- Sempre config antes de enable: com event = 'VeryLazy' já há buffers abertos,
+    -- e o enable anexa o servidor a eles na hora.
+    vim.lsp.config('*', {
+      capabilities = require('cmp_nvim_lsp').default_capabilities(),
+    })
 
     -- PHP
     vim.lsp.enable('intelephense')
-    vim.lsp.config('intelephense', {
-      capabilities = capabilities,
-    })
 
     -- Vue / JS / TS (usando vtsls)
     local vue_language_server_path = vim.fn.expand('$MASON/packages/vue-language-server/node_modules/@vue/language-server')
@@ -44,7 +46,6 @@ return {
     }
 
     vim.lsp.config('vtsls', {
-      capabilities = capabilities,
       settings = {
         vtsls = {
           tsserver = {
@@ -58,12 +59,9 @@ return {
 
     -- Tailwind
     vim.lsp.enable('tailwindcss')
-    vim.lsp.config('tailwindcss', { capabilities = capabilities })
 
     -- JSON
-    vim.lsp.enable('jsonls')
     vim.lsp.config('jsonls', {
-      capabilities = capabilities,
       settings = {
         json = {
           schemas = require('schemastore').json.schemas(),
@@ -71,11 +69,10 @@ return {
         },
       },
     })
+    vim.lsp.enable('jsonls')
 
     -- Lua
-    vim.lsp.enable('lua_ls')
     vim.lsp.config('lua_ls', {
-      capabilities = capabilities,
       on_init = function(client)
         if client.workspace_folders then
           local path = client.workspace_folders[1].name
@@ -90,6 +87,7 @@ return {
       end,
       settings = { Lua = {} },
     })
+    vim.lsp.enable('lua_ls')
 
     -- Keymaps LSP: só nos buffers com LSP ativo.
     --

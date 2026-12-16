@@ -12,22 +12,26 @@ return {
     "MunifTanjim/nui.nvim",
     {
       's1n7ax/nvim-window-picker',
-      opts = {
-        filter_rules = {
-          autoselect_one = true,
-          include_current_win = false,
-          bo = {
-            filetype = { 'neo-tree', "neo-tree-popup", "notify" },
-            buftype = { 'terminal', "quickfix" },
+      -- Cores vindas da paleta do tema, para acompanhar mudanças no orbita.
+      opts = function()
+        local c = require('orbita').colors()
+        return {
+          filter_rules = {
+            autoselect_one = true,
+            include_current_win = false,
+            bo = {
+              filetype = { 'neo-tree', "neo-tree-popup", "notify" },
+              buftype = { 'terminal', "quickfix" },
+            },
           },
-        },
-        highlights = {
-          statusline = {
-            focused = { fg = '#08090b', bg = '#38d6ff', bold = true }, -- ciano do orbita
-            unfocused = { fg = '#08090b', bg = '#2ee6c5', bold = true }, -- teal do orbita
+          highlights = {
+            statusline = {
+              focused = { fg = c.bg_deep, bg = c.cyan, bold = true },
+              unfocused = { fg = c.bg_deep, bg = c.teal, bold = true },
+            },
           },
-        },
-      },
+        }
+      end,
     },
   },
   opts = {
