@@ -91,5 +91,3 @@
     rebase = false
 [init]
     defaultBranch = main
-[safe]
-    directory = /var/www/html
