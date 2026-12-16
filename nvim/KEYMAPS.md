@@ -93,6 +93,7 @@ Marcados com **(nativo)** vêm do próprio Neovim 0.11+, sem plugin.
 | `<leader>hd` / `<leader>hb` | Diff / blame do arquivo |
 | `<leader>hs` / `<leader>hl` | Arquivos alterados / commits do arquivo |
 | `<leader>hg` | Fugitive (`:Git`), para commit, push etc. |
+| `<leader>hy` | Copiar permalink do GitHub da linha ou seleção (commit precisa estar no remoto) |
 
 ## Edição
 
