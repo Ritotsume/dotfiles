@@ -1,5 +1,18 @@
 -- File tree sidebar
 
+-- Cores do window-picker: paleta do orbita quando ele é o tema ativo;
+-- com outro tema, as cores da statusline invertidas.
+local function picker_colors()
+  local ok, orbita = pcall(require, 'orbita')
+  if ok and vim.g.colors_name == 'orbita' then
+    local c = orbita.colors()
+    return { fg = c.bg_deep, bg = c.cyan, bold = true }, { fg = c.bg_deep, bg = c.teal, bold = true }
+  end
+  local focused = vim.api.nvim_get_hl(0, { name = 'StatusLine', link = false })
+  local unfocused = vim.api.nvim_get_hl(0, { name = 'StatusLineNC', link = false })
+  return { fg = focused.bg, bg = focused.fg, bold = true }, { fg = unfocused.bg, bg = unfocused.fg, bold = true }
+end
+
 return {
   'nvim-neo-tree/neo-tree.nvim',
   cmd = 'Neotree',
@@ -12,9 +25,8 @@ return {
     "MunifTanjim/nui.nvim",
     {
       's1n7ax/nvim-window-picker',
-      -- Cores vindas da paleta do tema, para acompanhar mudanças no orbita.
       opts = function()
-        local c = require('orbita').colors()
+        local focused, unfocused = picker_colors()
         return {
           filter_rules = {
             autoselect_one = true,
@@ -26,8 +38,8 @@ return {
           },
           highlights = {
             statusline = {
-              focused = { fg = c.bg_deep, bg = c.cyan, bold = true },
-              unfocused = { fg = c.bg_deep, bg = c.teal, bold = true },
+              focused = focused,
+              unfocused = unfocused,
             },
           },
         }
