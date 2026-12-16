@@ -1,10 +1,23 @@
 -- File tree sidebar
 
+-- Cores do window-picker: paleta do orbita quando ele é o tema ativo;
+-- com outro tema, as cores da statusline invertidas.
+local function picker_colors()
+  local ok, orbita = pcall(require, 'orbita')
+  if ok and vim.g.colors_name == 'orbita' then
+    local c = orbita.colors()
+    return { fg = c.bg_deep, bg = c.cyan, bold = true }, { fg = c.bg_deep, bg = c.teal, bold = true }
+  end
+  local focused = vim.api.nvim_get_hl(0, { name = 'StatusLine', link = false })
+  local unfocused = vim.api.nvim_get_hl(0, { name = 'StatusLineNC', link = false })
+  return { fg = focused.bg, bg = focused.fg, bold = true }, { fg = unfocused.bg, bg = unfocused.fg, bold = true }
+end
+
 return {
   'nvim-neo-tree/neo-tree.nvim',
   cmd = 'Neotree',
   keys = {
-    { '<leader>n', ':Neotree reveal toggle<CR>' },
+    { '<leader>n', ':Neotree reveal toggle<CR>', desc = 'Árvore de arquivos' },
   },
   dependencies = {
     "nvim-lua/plenary.nvim",
@@ -12,26 +25,25 @@ return {
     "MunifTanjim/nui.nvim",
     {
       's1n7ax/nvim-window-picker',
-      opts = {
-        filter_rules = {
-          autoselect_one = true,
-          include_current_win = false,
-          bo = {
-            filetype = { 'neo-tree', "neo-tree-popup", "notify" },
-            buftype = { 'terminal', "quickfix" },
-          },
-        },
-        highlights = {
-          statusline = {
-            focused = {
-              bg = '#9d7cd8',
-            },
-            unfocused = {
-              bg = '#9d7cd8',
+      opts = function()
+        local focused, unfocused = picker_colors()
+        return {
+          filter_rules = {
+            autoselect_one = true,
+            include_current_win = false,
+            bo = {
+              filetype = { 'neo-tree', "neo-tree-popup", "notify" },
+              buftype = { 'terminal', "quickfix" },
             },
           },
-        },
-      },
+          highlights = {
+            statusline = {
+              focused = focused,
+              unfocused = unfocused,
+            },
+          },
+        }
+      end,
     },
   },
   opts = {
@@ -43,16 +55,22 @@ return {
       "git_status",
       "document_symbols",
     },
+    -- Abas no topo da árvore. Troque com < e > (ou clique).
+    -- Cores: grupos NeoTreeTab* (definidos pelo tema orbita).
     source_selector = {
       winbar = true,
       statusline = false,
-      separator = { left = "", right= "" },
+      sources = {
+        { source = 'filesystem', display_name = '󰉋 Files' },
+        { source = 'buffers', display_name = '󰓩 Buffers' },
+        { source = 'git_status', display_name = '\u{e702} Git' },
+      },
+      tabs_layout = 'active',   -- a aba ativa ganha o espaço; as outras encolhem
+      content_layout = 'center',
+      padding = 1,
+      separator = { left = '\u{e0ba}', right = '\u{e0bc}' }, -- placas inclinadas, como na statusline
       show_separator_on_edge = true,
-      highlight_tab = "SidebarTabInactive",
-      highlight_tab_active = "SidebarTabActive",
-      highlight_background = "StatusLine",
-      highlight_separator = "SidebarTabInactiveSeparator",
-      highlight_separator_active = "SidebarTabActiveSeparator",
+      highlight_background = 'NeoTreeTabBackground',
     },
     event_handlers = {
       {

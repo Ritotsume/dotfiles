@@ -3,11 +3,11 @@
 return {
   'vim-test/vim-test',
   keys = {
-    { '<Leader>tn', ':silent TestNearest<CR>' },
-    { '<Leader>tf', ':silent TestFile<CR>' },
-    { '<Leader>ts', ':silent TestSuite<CR>' },
-    { '<Leader>tl', ':silent TestLast<CR>' },
-    { '<Leader>tv', ':silent TestVisit<CR>' },
+    { '<Leader>tn', ':silent TestNearest<CR>', desc = 'Teste mais próximo' },
+    { '<Leader>tf', ':silent TestFile<CR>', desc = 'Testes do arquivo' },
+    { '<Leader>ts', ':silent TestSuite<CR>', desc = 'Suíte inteira' },
+    { '<Leader>tl', ':silent TestLast<CR>', desc = 'Repetir último teste' },
+    { '<Leader>tv', ':silent TestVisit<CR>', desc = 'Abrir último arquivo testado' },
   },
   dependencies = { 'voldikss/vim-floaterm' },
   config = function()

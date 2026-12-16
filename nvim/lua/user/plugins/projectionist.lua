@@ -3,6 +3,11 @@
 return {
   'tpope/vim-projectionist',
   dependencies = 'tpope/vim-dispatch',
+  lazy = false, -- precisa carregar antes de abrir o buffer para detectar o projeto
+  keys = {
+    { '<leader>a', '<cmd>A<CR>', desc = 'Alternar classe ↔ teste' },
+    { '<leader>A', '<cmd>AV<CR>', desc = 'Alternar classe ↔ teste (split vertical)' },
+  },
   config = function()
     vim.g.projectionist_heuristics = {
       artisan = {

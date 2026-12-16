@@ -9,6 +9,7 @@ vim.opt.relativenumber = true
 vim.opt.title = true
 vim.opt.termguicolors = true
 vim.opt.spell = true
+vim.opt.spelllang = { 'en', 'pt_br' }
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.wrap = false
@@ -40,3 +41,9 @@ vim.opt.exrc = true
 vim.opt.secure = true
 vim.opt.titlestring = '%f // nvim'
 vim.opt.inccommand = 'split'
+
+-- Folds (o foldexpr do treesitter é ligado em plugins/treesitter.lua).
+-- Abre tudo expandido; use za / zc / zo / zM / zR para navegar.
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldtext = '' -- mostra a 1ª linha do fold com highlight
