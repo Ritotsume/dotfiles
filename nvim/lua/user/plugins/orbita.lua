@@ -7,7 +7,6 @@ return {
   opts = {
     transparent = false,
     italic = true,
-    -- on_colors = function(colors) end,
     -- Grupos que só esta config usa (bufferline.lua)
     on_highlights = function(hl, c)
       hl.BufferlineInactive = { bg = c.bg_deep }

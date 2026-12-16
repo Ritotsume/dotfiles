@@ -1,4 +1,4 @@
--- Language Server Protocol (atualizado)
+-- Language Server Protocol
 
 return {
   'neovim/nvim-lspconfig',
@@ -17,7 +17,7 @@ return {
       ensure_installed = {
         'intelephense',
         'vtsls',
-        'vue_ls', -- fornece o @vue/typescript-plugin usado pelo vtsls
+        'vue_ls', -- servidor do template .vue e fonte do @vue/typescript-plugin usado pelo vtsls
         'tailwindcss',
         'jsonls',
         'lua_ls',
@@ -56,6 +56,9 @@ return {
       filetypes = tsserver_filetypes,
     })
     vim.lsp.enable('vtsls')
+    -- A partir do @vue/language-server v3, o vue_ls cuida do template e repassa
+    -- as requisições de TypeScript ao vtsls; os dois precisam rodar juntos.
+    vim.lsp.enable('vue_ls')
 
     -- Tailwind
     vim.lsp.enable('tailwindcss')
