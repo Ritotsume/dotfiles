@@ -70,8 +70,6 @@
     prune = true
 [help]
     autocorrect = 10
-[include]
-    path = ~/.gitconfig_local
 [push]
     default = current
 [rerere]
@@ -91,6 +89,5 @@
     rebase = false
 [init]
     defaultBranch = main
-[user]
-	email = gian@email.com
-	name = Gian
+[include]
+    path = ~/.gitconfig_local

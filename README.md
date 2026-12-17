@@ -26,6 +26,16 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
 
    Se ainda não existir, o Oh My Zsh também é instalado.
 
+   O `~/.gitconfig` vira um link para `git/gitconfig`. Nome e e-mail ficam em
+   `~/.gitconfig_local`, fora do repositório: na primeira execução o `install` copia
+   para ele os que estiverem no `~/.gitconfig` atual. Para mudá-los, use `--file`,
+   porque `git config --global` grava no arquivo do repositório:
+
+   ```sh
+   git config --file ~/.gitconfig_local user.name "Seu Nome"
+   git config --file ~/.gitconfig_local user.email "voce@exemplo.com"
+   ```
+
 ## Pós-instalação
 
 - Copie os diretórios `~/.ssh` e `~/.gnupg` da máquina anterior.

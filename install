@@ -17,6 +17,13 @@ ln -s "$DOTFILES/kitty" "$HOME/.config/kitty"
 ln -sf "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
 
 # Git
+if [ ! -e "$HOME/.gitconfig_local" ]; then
+    touch "$HOME/.gitconfig_local"
+    for key in user.name user.email; do
+        value="$(git config --file "$HOME/.gitconfig" --get "$key" 2>/dev/null)"
+        [ -n "$value" ] && git config --file "$HOME/.gitconfig_local" "$key" "$value"
+    done
+fi
 ln -sf "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
 ln -sf "$DOTFILES/git/gitignore_global" "$HOME/.gitignore_global"
 
