@@ -7,6 +7,15 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
+# ls: o padrão do dircolors usa texto claro sobre fundo claro em três casos,
+# ilegíveis com o tema Orbita do kitty (contraste < 1.5:1). Texto escuro neles:
+#   ow = pasta gravável por todos (comum em /mnt/c no WSL e em volumes do Docker)
+#   st = pasta com sticky bit     su = arquivo setuid
+# Precisa vir depois do oh-my-zsh, que monta o LS_COLORS; a última definição vale.
+# O oh-my-zsh copia o LS_COLORS para o menu de completion ao carregar: refaz a cópia.
+export LS_COLORS="${LS_COLORS}:ow=30;42:st=30;44:su=30;41"
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
 #--------------------------------------------------------------------------
 # Configuration
 #--------------------------------------------------------------------------
