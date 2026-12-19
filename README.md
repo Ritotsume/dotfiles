@@ -49,6 +49,44 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
   export ANDROID_HOME=~/Android/Sdk   # só onde houver Android SDK
   ```
 
+## Tema no VS Code
+
+Se o comando `code` existir, o `install` instala a extensão `vscode/orbita.vsix`. Para instalar à mão:
+
+```sh
+code --install-extension vscode/orbita.vsix
+```
+
+Depois escolha **Orbita** em *Preferences: Color Theme* (`Ctrl+K Ctrl+T`) e **Orbita Icons** em
+*Preferences: File Icon Theme*. Os dois saem dos scripts em `vscode/scripts/`; para regerar e empacotar:
+
+```sh
+cd vscode/orbita-theme
+python3 ../scripts/build-colors.py
+python3 ../scripts/build-icons.py   # precisa de: pip install fonttools
+npx @vscode/vsce package -o ../orbita.vsix
+```
+
+## Tema no COSMIC
+
+O `install` não mexe no COSMIC. Para aplicar o orbita no desktop:
+
+```sh
+./cosmic/apply.sh
+```
+
+Ele roda `cosmic-settings appearance import`. Se a sua versão do COSMIC não tiver esse comando,
+importe pela interface: **Configurações › Desktop › Aparência › Importar** e escolha `cosmic/orbita-theme.ron`.
+
+> A importação substitui o tema escuro inteiro: fontes e tema de ícones voltam ao padrão do COSMIC.
+> Ajuste-os de novo em Aparência depois, se tiver trocado.
+
+No COSMIC Terminal: **Exibir › Esquemas de cores… › Importar** e escolha `cosmic/orbita-term.ron`.
+
+Os dois arquivos saem da paleta do [orbita.nvim](https://github.com/Ritotsume/orbita.nvim):
+fundo `#0c0d10`, painéis `#111318`, destaque ciano `#38d6ff`, sucesso `#86e5a8`,
+aviso `#e6bc4f` e erro `#ff4f6d`. O terminal usa as mesmas cores 0–15 do `kitty/current-theme.conf`.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
@@ -57,6 +95,8 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
 | `nvim/` | Config do Neovim com lazy.nvim; um arquivo por plugin em `lua/user/plugins/` |
 | `tmux/` | `tmux.conf` |
 | `kitty/` | `kitty.conf` e o tema `current-theme.conf` (orbita) |
+| `vscode/` | Tema de cores e de ícones orbita para o VS Code: a extensão em `orbita-theme/`, o pacote `orbita.vsix` e os geradores em `scripts/` |
+| `cosmic/` | Tema orbita para o desktop COSMIC (`orbita-theme.ron`) e para o COSMIC Terminal (`orbita-term.ron`) |
 | `git/` | `gitconfig` e `gitignore_global` |
 | `phpactor/` | Config e templates de classe do phpactor |
 | `scripts/` | `arch-setup.sh` (pacotes) e `t` (abre ou troca de sessão tmux por projeto, via fzf) |
