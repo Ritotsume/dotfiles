@@ -1,17 +1,40 @@
 {
   "name": "orbita-theme",
   "displayName": "Orbita",
-  "description": "Near-black graphite theme with HUD-style accents, ported from orbita.nvim",
-  "version": "0.1.0",
+  "description": "Near-black graphite color theme with HUD-style accents and matching file icons, ported from orbita.nvim",
+  "version": "0.2.0",
   "publisher": "ritotsume",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/Ritotsume/dotfiles" },
-  "engines": { "vscode": "^1.70.0" },
-  "categories": ["Themes"],
-  "keywords": ["dark", "theme", "orbita", "neovim"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ritotsume/dotfiles"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "theme",
+    "orbita",
+    "neovim"
+  ],
   "contributes": {
     "themes": [
-      { "label": "Orbita", "uiTheme": "vs-dark", "path": "./themes/orbita-color-theme.json" }
+      {
+        "label": "Orbita",
+        "uiTheme": "vs-dark",
+        "path": "./themes/orbita-color-theme.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "orbita-icons",
+        "label": "Orbita Icons",
+        "path": "./icons-theme/orbita-icon-theme.json"
+      }
     ]
   }
 }

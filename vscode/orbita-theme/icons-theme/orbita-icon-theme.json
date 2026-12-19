@@ -1,0 +1,354 @@
+{
+  "iconDefinitions": {
+    "_file": {
+      "iconPath": "./icons/file.svg"
+    },
+    "_folder": {
+      "iconPath": "./icons/folder.svg"
+    },
+    "_folder-open": {
+      "iconPath": "./icons/folder-open.svg"
+    },
+    "_root": {
+      "iconPath": "./icons/root.svg"
+    },
+    "_root-open": {
+      "iconPath": "./icons/root-open.svg"
+    },
+    "_folder-dim": {
+      "iconPath": "./icons/folder-dim.svg"
+    },
+    "_folder-dim-open": {
+      "iconPath": "./icons/folder-dim-open.svg"
+    },
+    "_file-php": {
+      "iconPath": "./icons/file-php.svg"
+    },
+    "_file-twig": {
+      "iconPath": "./icons/file-twig.svg"
+    },
+    "_file-js": {
+      "iconPath": "./icons/file-js.svg"
+    },
+    "_file-jsx": {
+      "iconPath": "./icons/file-jsx.svg"
+    },
+    "_file-ts": {
+      "iconPath": "./icons/file-ts.svg"
+    },
+    "_file-tsx": {
+      "iconPath": "./icons/file-tsx.svg"
+    },
+    "_file-dts": {
+      "iconPath": "./icons/file-dts.svg"
+    },
+    "_file-json": {
+      "iconPath": "./icons/file-json.svg"
+    },
+    "_file-html": {
+      "iconPath": "./icons/file-html.svg"
+    },
+    "_file-xml": {
+      "iconPath": "./icons/file-xml.svg"
+    },
+    "_file-css": {
+      "iconPath": "./icons/file-css.svg"
+    },
+    "_file-scss": {
+      "iconPath": "./icons/file-scss.svg"
+    },
+    "_file-md": {
+      "iconPath": "./icons/file-md.svg"
+    },
+    "_file-yaml": {
+      "iconPath": "./icons/file-yaml.svg"
+    },
+    "_file-toml": {
+      "iconPath": "./icons/file-toml.svg"
+    },
+    "_file-sh": {
+      "iconPath": "./icons/file-sh.svg"
+    },
+    "_file-py": {
+      "iconPath": "./icons/file-py.svg"
+    },
+    "_file-lua": {
+      "iconPath": "./icons/file-lua.svg"
+    },
+    "_file-rs": {
+      "iconPath": "./icons/file-rs.svg"
+    },
+    "_file-go": {
+      "iconPath": "./icons/file-go.svg"
+    },
+    "_file-sql": {
+      "iconPath": "./icons/file-sql.svg"
+    },
+    "_file-vue": {
+      "iconPath": "./icons/file-vue.svg"
+    },
+    "_file-env": {
+      "iconPath": "./icons/file-env.svg"
+    },
+    "_file-git": {
+      "iconPath": "./icons/file-git.svg"
+    },
+    "_file-docker": {
+      "iconPath": "./icons/file-docker.svg"
+    },
+    "_file-lock": {
+      "iconPath": "./icons/file-lock.svg"
+    },
+    "_file-composer": {
+      "iconPath": "./icons/file-composer.svg"
+    },
+    "_file-npm": {
+      "iconPath": "./icons/file-npm.svg"
+    },
+    "_file-image": {
+      "iconPath": "./icons/file-image.svg"
+    },
+    "_file-svg": {
+      "iconPath": "./icons/file-svg.svg"
+    },
+    "_file-txt": {
+      "iconPath": "./icons/file-txt.svg"
+    },
+    "_file-license": {
+      "iconPath": "./icons/file-license.svg"
+    },
+    "_file-make": {
+      "iconPath": "./icons/file-make.svg"
+    },
+    "_file-test": {
+      "iconPath": "./icons/file-test.svg"
+    },
+    "_file-vim": {
+      "iconPath": "./icons/file-vim.svg"
+    },
+    "_file-pdf": {
+      "iconPath": "./icons/file-pdf.svg"
+    },
+    "_file-zip": {
+      "iconPath": "./icons/file-zip.svg"
+    },
+    "_file-ron": {
+      "iconPath": "./icons/file-ron.svg"
+    },
+    "_file-kitty": {
+      "iconPath": "./icons/file-kitty.svg"
+    },
+    "_file-tmux": {
+      "iconPath": "./icons/file-tmux.svg"
+    }
+  },
+  "fileExtensions": {
+    "php": "_file-php",
+    "phtml": "_file-php",
+    "twig": "_file-twig",
+    "js": "_file-js",
+    "mjs": "_file-js",
+    "cjs": "_file-js",
+    "jsx": "_file-jsx",
+    "ts": "_file-ts",
+    "mts": "_file-ts",
+    "cts": "_file-ts",
+    "tsx": "_file-tsx",
+    "d.ts": "_file-dts",
+    "json": "_file-json",
+    "jsonc": "_file-json",
+    "json5": "_file-json",
+    "html": "_file-html",
+    "htm": "_file-html",
+    "xml": "_file-xml",
+    "xsd": "_file-xml",
+    "xsl": "_file-xml",
+    "dist": "_file-xml",
+    "css": "_file-css",
+    "scss": "_file-scss",
+    "sass": "_file-scss",
+    "less": "_file-scss",
+    "md": "_file-md",
+    "mdx": "_file-md",
+    "yml": "_file-yaml",
+    "yaml": "_file-yaml",
+    "toml": "_file-toml",
+    "ini": "_file-toml",
+    "cfg": "_file-toml",
+    "conf": "_file-toml",
+    "sh": "_file-sh",
+    "bash": "_file-sh",
+    "zsh": "_file-sh",
+    "fish": "_file-sh",
+    "py": "_file-py",
+    "pyi": "_file-py",
+    "lua": "_file-lua",
+    "rs": "_file-rs",
+    "go": "_file-go",
+    "sql": "_file-sql",
+    "vue": "_file-vue",
+    "env": "_file-env",
+    "dockerfile": "_file-docker",
+    "lock": "_file-lock",
+    "png": "_file-image",
+    "jpg": "_file-image",
+    "jpeg": "_file-image",
+    "gif": "_file-image",
+    "webp": "_file-image",
+    "avif": "_file-image",
+    "ico": "_file-image",
+    "bmp": "_file-image",
+    "svg": "_file-svg",
+    "txt": "_file-txt",
+    "log": "_file-txt",
+    "mk": "_file-make",
+    "test.ts": "_file-test",
+    "test.js": "_file-test",
+    "spec.ts": "_file-test",
+    "spec.js": "_file-test",
+    "test.tsx": "_file-test",
+    "spec.tsx": "_file-test",
+    "vim": "_file-vim",
+    "pdf": "_file-pdf",
+    "zip": "_file-zip",
+    "tar": "_file-zip",
+    "gz": "_file-zip",
+    "xz": "_file-zip",
+    "zst": "_file-zip",
+    "7z": "_file-zip",
+    "rar": "_file-zip",
+    "vsix": "_file-zip",
+    "ron": "_file-ron"
+  },
+  "fileNames": {
+    "zshrc": "_file-sh",
+    ".zshrc": "_file-sh",
+    ".bashrc": "_file-sh",
+    "zshenv": "_file-sh",
+    ".zshenv": "_file-sh",
+    "install": "_file-sh",
+    ".env": "_file-env",
+    ".env.local": "_file-env",
+    ".env.dev": "_file-env",
+    ".env.test": "_file-env",
+    ".env.prod": "_file-env",
+    ".env.example": "_file-env",
+    ".env.dist": "_file-env",
+    ".gitignore": "_file-git",
+    ".gitattributes": "_file-git",
+    ".gitmodules": "_file-git",
+    ".gitkeep": "_file-git",
+    "gitconfig": "_file-git",
+    "gitignore_global": "_file-git",
+    ".gitconfig": "_file-git",
+    "Dockerfile": "_file-docker",
+    "docker-compose.yml": "_file-docker",
+    "docker-compose.yaml": "_file-docker",
+    "compose.yml": "_file-docker",
+    "compose.yaml": "_file-docker",
+    "compose.override.yml": "_file-docker",
+    ".dockerignore": "_file-docker",
+    "package-lock.json": "_file-lock",
+    "composer.lock": "_file-lock",
+    "yarn.lock": "_file-lock",
+    "pnpm-lock.yaml": "_file-lock",
+    "Cargo.lock": "_file-lock",
+    "lazy-lock.json": "_file-lock",
+    "composer.json": "_file-composer",
+    "package.json": "_file-npm",
+    ".npmrc": "_file-npm",
+    ".nvmrc": "_file-npm",
+    "LICENSE": "_file-license",
+    "LICENSE.md": "_file-license",
+    "LICENSE.txt": "_file-license",
+    "COPYING": "_file-license",
+    "Makefile": "_file-make",
+    "makefile": "_file-make",
+    "justfile": "_file-make",
+    "Justfile": "_file-make",
+    "phpunit.xml": "_file-test",
+    "phpunit.xml.dist": "_file-test",
+    "phpunit.unit.xml.dist": "_file-test",
+    "phpunit.functional.xml.dist": "_file-test",
+    ".vimrc": "_file-vim",
+    "kitty.conf": "_file-kitty",
+    "current-theme.conf": "_file-kitty",
+    "tmux.conf": "_file-tmux",
+    ".tmux.conf": "_file-tmux"
+  },
+  "languageIds": {
+    "php": "_file-php",
+    "twig": "_file-twig",
+    "javascript": "_file-js",
+    "javascriptreact": "_file-jsx",
+    "typescript": "_file-ts",
+    "typescriptreact": "_file-tsx",
+    "json": "_file-json",
+    "jsonc": "_file-json",
+    "html": "_file-html",
+    "xml": "_file-xml",
+    "css": "_file-css",
+    "scss": "_file-scss",
+    "sass": "_file-scss",
+    "less": "_file-scss",
+    "markdown": "_file-md",
+    "yaml": "_file-yaml",
+    "toml": "_file-toml",
+    "ini": "_file-toml",
+    "shellscript": "_file-sh",
+    "python": "_file-py",
+    "lua": "_file-lua",
+    "rust": "_file-rs",
+    "go": "_file-go",
+    "sql": "_file-sql",
+    "vue": "_file-vue",
+    "dotenv": "_file-env",
+    "ignore": "_file-git",
+    "git-commit": "_file-git",
+    "git-rebase": "_file-git",
+    "dockerfile": "_file-docker",
+    "dockercompose": "_file-docker",
+    "plaintext": "_file-txt",
+    "log": "_file-txt",
+    "makefile": "_file-make",
+    "vim": "_file-vim"
+  },
+  "folderNames": {
+    "node_modules": "_folder-dim",
+    "vendor": "_folder-dim",
+    ".git": "_folder-dim",
+    "var": "_folder-dim",
+    "cache": "_folder-dim",
+    ".cache": "_folder-dim",
+    "dist": "_folder-dim",
+    "build": "_folder-dim",
+    "out": "_folder-dim",
+    "coverage": "_folder-dim",
+    ".idea": "_folder-dim",
+    ".vscode-test": "_folder-dim",
+    "target": "_folder-dim",
+    "__pycache__": "_folder-dim"
+  },
+  "folderNamesExpanded": {
+    "node_modules": "_folder-dim-open",
+    "vendor": "_folder-dim-open",
+    ".git": "_folder-dim-open",
+    "var": "_folder-dim-open",
+    "cache": "_folder-dim-open",
+    ".cache": "_folder-dim-open",
+    "dist": "_folder-dim-open",
+    "build": "_folder-dim-open",
+    "out": "_folder-dim-open",
+    "coverage": "_folder-dim-open",
+    ".idea": "_folder-dim-open",
+    ".vscode-test": "_folder-dim-open",
+    "target": "_folder-dim-open",
+    "__pycache__": "_folder-dim-open"
+  },
+  "hidesExplorerArrows": false,
+  "file": "_file",
+  "folder": "_folder",
+  "folderExpanded": "_folder-open",
+  "rootFolder": "_root",
+  "rootFolderExpanded": "_root-open"
+}

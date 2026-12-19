@@ -57,8 +57,15 @@ Se o comando `code` existir, o `install` instala a extensão `vscode/orbita.vsix
 code --install-extension vscode/orbita.vsix
 ```
 
-Depois escolha **Orbita** em *Preferences: Color Theme* (`Ctrl+K Ctrl+T`). Para gerar o `.vsix` de novo
-depois de mudar o tema: `cd vscode/orbita-theme && npx @vscode/vsce package -o ../orbita.vsix`.
+Depois escolha **Orbita** em *Preferences: Color Theme* (`Ctrl+K Ctrl+T`) e **Orbita Icons** em
+*Preferences: File Icon Theme*. Os dois saem dos scripts em `vscode/scripts/`; para regerar e empacotar:
+
+```sh
+cd vscode/orbita-theme
+python3 ../scripts/build-colors.py
+python3 ../scripts/build-icons.py   # precisa de: pip install fonttools
+npx @vscode/vsce package -o ../orbita.vsix
+```
 
 ## Tema no COSMIC
 
@@ -88,7 +95,7 @@ aviso `#e6bc4f` e erro `#ff4f6d`. O terminal usa as mesmas cores 0–15 do `kitt
 | `nvim/` | Config do Neovim com lazy.nvim; um arquivo por plugin em `lua/user/plugins/` |
 | `tmux/` | `tmux.conf` |
 | `kitty/` | `kitty.conf` e o tema `current-theme.conf` (orbita) |
-| `vscode/` | Tema orbita para o VS Code: o código da extensão em `orbita-theme/` e o pacote `orbita.vsix` |
+| `vscode/` | Tema de cores e de ícones orbita para o VS Code: a extensão em `orbita-theme/`, o pacote `orbita.vsix` e os geradores em `scripts/` |
 | `cosmic/` | Tema orbita para o desktop COSMIC (`orbita-theme.ron`) e para o COSMIC Terminal (`orbita-term.ron`) |
 | `git/` | `gitconfig` e `gitignore_global` |
 | `phpactor/` | Config e templates de classe do phpactor |
