@@ -49,6 +49,17 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
   export ANDROID_HOME=~/Android/Sdk   # só onde houver Android SDK
   ```
 
+## Tema no VS Code
+
+Se o comando `code` existir, o `install` instala a extensão `vscode/orbita.vsix`. Para instalar à mão:
+
+```sh
+code --install-extension vscode/orbita.vsix
+```
+
+Depois escolha **Orbita** em *Preferences: Color Theme* (`Ctrl+K Ctrl+T`). Para gerar o `.vsix` de novo
+depois de mudar o tema: `cd vscode/orbita-theme && npx @vscode/vsce package -o ../orbita.vsix`.
+
 ## Tema no COSMIC
 
 O `install` não mexe no COSMIC. Para aplicar o orbita no desktop:
@@ -77,6 +88,7 @@ aviso `#e6bc4f` e erro `#ff4f6d`. O terminal usa as mesmas cores 0–15 do `kitt
 | `nvim/` | Config do Neovim com lazy.nvim; um arquivo por plugin em `lua/user/plugins/` |
 | `tmux/` | `tmux.conf` |
 | `kitty/` | `kitty.conf` e o tema `current-theme.conf` (orbita) |
+| `vscode/` | Tema orbita para o VS Code: o código da extensão em `orbita-theme/` e o pacote `orbita.vsix` |
 | `cosmic/` | Tema orbita para o desktop COSMIC (`orbita-theme.ron`) e para o COSMIC Terminal (`orbita-term.ron`) |
 | `git/` | `gitconfig` e `gitignore_global` |
 | `phpactor/` | Config e templates de classe do phpactor |
