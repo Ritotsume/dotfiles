@@ -49,6 +49,26 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
   export ANDROID_HOME=~/Android/Sdk   # só onde houver Android SDK
   ```
 
+## Tema no COSMIC
+
+O `install` não mexe no COSMIC. Para aplicar o orbita no desktop:
+
+```sh
+./cosmic/apply.sh
+```
+
+Ele roda `cosmic-settings appearance import`. Se a sua versão do COSMIC não tiver esse comando,
+importe pela interface: **Configurações › Desktop › Aparência › Importar** e escolha `cosmic/orbita-theme.ron`.
+
+> A importação substitui o tema escuro inteiro: fontes e tema de ícones voltam ao padrão do COSMIC.
+> Ajuste-os de novo em Aparência depois, se tiver trocado.
+
+No COSMIC Terminal: **Exibir › Esquemas de cores… › Importar** e escolha `cosmic/orbita-term.ron`.
+
+Os dois arquivos saem da paleta do [orbita.nvim](https://github.com/Ritotsume/orbita.nvim):
+fundo `#0c0d10`, painéis `#111318`, destaque ciano `#38d6ff`, sucesso `#86e5a8`,
+aviso `#e6bc4f` e erro `#ff4f6d`. O terminal usa as mesmas cores 0–15 do `kitty/current-theme.conf`.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
@@ -57,6 +77,7 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
 | `nvim/` | Config do Neovim com lazy.nvim; um arquivo por plugin em `lua/user/plugins/` |
 | `tmux/` | `tmux.conf` |
 | `kitty/` | `kitty.conf` e o tema `current-theme.conf` (orbita) |
+| `cosmic/` | Tema orbita para o desktop COSMIC (`orbita-theme.ron`) e para o COSMIC Terminal (`orbita-term.ron`) |
 | `git/` | `gitconfig` e `gitignore_global` |
 | `phpactor/` | Config e templates de classe do phpactor |
 | `scripts/` | `arch-setup.sh` (pacotes) e `t` (abre ou troca de sessão tmux por projeto, via fzf) |
