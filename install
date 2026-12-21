@@ -27,6 +27,11 @@ fi
 ln -sf "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
 ln -sf "$DOTFILES/git/gitignore_global" "$HOME/.gitignore_global"
 
+# VS Code: tema orbita (só se o VS Code estiver instalado)
+if command -v code >/dev/null; then
+    code --install-extension "$DOTFILES/vscode/orbita.vsix" --force >/dev/null
+fi
+
 # Phpactor
 rm -rf "$HOME/.config/phpactor"
 ln -s "$DOTFILES/phpactor" "$HOME/.config/phpactor"
