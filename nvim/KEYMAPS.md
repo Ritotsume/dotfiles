@@ -113,6 +113,18 @@ Marcados com **(nativo)** vêm do próprio Neovim 0.11+, sem plugin.
 | `<M-CR>` (insert) | Aceitar sugestão do Copilot |
 | `<M-]>` / `<M-[>` / `<M-Right>` (insert) | Copilot: próxima / anterior / aceitar só uma palavra |
 
+## Claude Code (claudecode.nvim)
+
+| Atalho | Ação |
+|---|---|
+| `<leader>ic` / `<leader>if` | Abrir/fechar Claude (split à direita) / focar a janela dele |
+| `<leader>ir` / `<leader>iC` | Retomar uma sessão anterior / continuar a última |
+| `<leader>im` | Escolher o modelo |
+| `<leader>is` (visual) | Enviar a seleção, com arquivo e linhas |
+| `<leader>is` (neo-tree, oil) | Adicionar o arquivo sob o cursor ao contexto |
+| `<leader>ib` | Adicionar o buffer atual ao contexto |
+| `<leader>ia` / `<leader>id` | Aceitar / recusar o diff proposto pelo Claude |
+
 ## Toggles
 
 | Atalho | Ação |

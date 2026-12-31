@@ -10,6 +10,7 @@ return {
     spec = {
       { '<leader>c', group = 'código' },
       { '<leader>h', group = 'git / hunks' },
+      { '<leader>i', group = 'IA / Claude' },
       { '<leader>p', group = 'phpactor' },
       { '<leader>s', group = 'buscar' },
       { '<leader>t', group = 'testes' },

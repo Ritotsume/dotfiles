@@ -19,3 +19,5 @@ _ide_helper.php
 .phpactor.json
 .rgignore
 .nvimrc
+
+**/.claude/.cc-writes/
