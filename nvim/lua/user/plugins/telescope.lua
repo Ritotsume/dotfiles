@@ -10,9 +10,7 @@ local find_files_with_env = {
 
 -- Não mostra segredos no preview.
 local function hide_secrets_preview(filepath, bufnr, opts)
-  local name = vim.fs.basename(filepath)
-  local is_env = name == '.env' or vim.startswith(name, '.env.')
-  if not (is_env or name == 'auth.json' or vim.endswith(name, '.pem')) then return true end
+  if not require('user.secrets').is_secret(filepath) then return true end
 
   require('telescope.previewers.utils').set_preview_message(bufnr, opts.winid, 'Preview desativado: arquivo com segredos', ' ')
   return false
@@ -48,14 +46,10 @@ return {
     }) end, desc = 'Grep no projeto' },
     { '<leader>G', function() require('telescope').extensions.live_grep_args.live_grep_args({
       prompt_title = 'Grep All Files',
-      vimgrep_arguments = {
+      vimgrep_arguments = vim.list_extend({
         "rg",
         "--hidden",
         "--no-ignore",
-        "--glob=!.env", -- segredos não aparecem nos resultados
-        "--glob=!.env.*",
-        "--glob=!auth.json",
-        "--glob=!*.pem",
         "-L",
         "--color=never",
         "--sort=path",
@@ -64,7 +58,7 @@ return {
         "--line-number",
         "--column",
         "--smart-case",
-      },
+      }, require('user.secrets').rg_excludes()),
     }) end, desc = 'Grep (inclui ignorados)' },
     -- <leader>s = [s]earch
     { '<leader>ss', function() require('telescope.builtin').lsp_document_symbols() end, desc = 'Símbolos do arquivo' },

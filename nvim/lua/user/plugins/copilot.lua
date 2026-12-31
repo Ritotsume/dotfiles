@@ -4,7 +4,7 @@
 local function block_secrets()
   vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     group = vim.api.nvim_create_augroup('user_copilot_secrets', { clear = true }),
-    pattern = { '.env', '.env.*', 'auth.json', '*.pem' },
+    pattern = require('user.secrets').patterns,
     callback = function(args) vim.b[args.buf].copilot_disabled = true end,
   })
 
