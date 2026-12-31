@@ -1,4 +1,4 @@
--- Arquivos com segredos: sem Copilot, sem preview no Telescope e fora do <leader>G.
+-- Arquivos com segredos: fora do Copilot, do claudecode.nvim, do preview do Telescope e do <leader>G.
 -- São globs aplicados só ao nome do arquivo, em qualquer pasta.
 
 local M = {}
