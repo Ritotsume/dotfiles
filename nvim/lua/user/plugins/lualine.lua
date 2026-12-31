@@ -137,7 +137,6 @@ return {
       globalstatus = true,
       section_separators = { left = '\u{e0bc}', right = '\u{e0ba}' }, -- placas inclinadas
       component_separators = { left = '╱', right = '╱' },
-      disabled_filetypes = { statusline = { 'dashboard' } },
     },
     sections = {
       lualine_a = { { 'mode', fmt = mode } },

@@ -37,6 +37,8 @@ local parsers = {
   'rust',
   'sql',
   'svelte',
+  'tsx',
+  'twig',
   'typescript',
   'vim',
   'vimdoc',

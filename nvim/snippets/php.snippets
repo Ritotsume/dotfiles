@@ -11,20 +11,20 @@ snippet prof "protected method"
 	}
 
 snippet prif "private method"
-	protected function ${1}(${2}): $3
+	private function ${1}(${2}): $3
 	{
 		${0}
 	}
 
 snippet testt "test method (prefix)"
-	public function test_${1}()
+	public function test${1}(): void
 	{
 		${0}
 	}
 
-snippet testa "test method (annotation)"
-	/** @test */
-	public function ${1}()
+snippet testa "test method (attribute)"
+	#[\PHPUnit\Framework\Attributes\Test]
+	public function ${1}(): void
 	{
 		${0}
 	}

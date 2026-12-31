@@ -6,6 +6,7 @@ set -eu
 sudo pacman -Syu --needed --noconfirm \
     base-devel \
     git \
+    git-delta \
     zsh \
     zsh-autosuggestions \
     zsh-syntax-highlighting \
@@ -26,6 +27,7 @@ sudo pacman -Syu --needed --noconfirm \
     composer \
     nodejs \
     npm \
+    deno \
     docker \
     docker-compose \
     docker-buildx

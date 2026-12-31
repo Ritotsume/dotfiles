@@ -100,6 +100,7 @@ return {
         hide_by_name = {
           ".git",
         },
+        always_show_by_pattern = { ".env", ".env.*" },
       },
       -- follow_current_file = {
       --   enabled = true,

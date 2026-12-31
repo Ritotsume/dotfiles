@@ -1,5 +1,24 @@
 -- Fuzzy finder
 
+-- O rg não tem exceção ao .gitignore: a segunda busca acrescenta os .env, e o awk tira os repetidos.
+local find_files_with_env = {
+  'sh', '-c', [[{
+    rg --files --hidden --color never
+    rg --files --hidden --no-ignore --color never -g '.env' -g '.env.*' -g '!{.git,node_modules,vendor}'
+  } | awk '!seen[$0]++']],
+}
+
+-- Não mostra segredos no preview; os modelos sem valores reais continuam visíveis.
+local env_templates = { ['.env.example'] = true, ['.env.dist'] = true }
+local function hide_secrets_preview(filepath, bufnr, opts)
+  local name = vim.fs.basename(filepath)
+  local is_env = (name == '.env' or vim.startswith(name, '.env.')) and not env_templates[name]
+  if not (is_env or name == 'auth.json' or vim.endswith(name, '.pem')) then return true end
+
+  require('telescope.previewers.utils').set_preview_message(bufnr, opts.winid, 'Preview desativado: arquivo com segredos', ' ')
+  return false
+end
+
 return {
   'nvim-telescope/telescope.nvim',
   dependencies = {
@@ -10,7 +29,7 @@ return {
     { 'nvim-telescope/telescope-fzf-native.nvim', build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release' },
   },
   keys = {
-    { '<leader>f', function() require('telescope.builtin').find_files() end, desc = 'Buscar arquivo' },
+    { '<leader>f', function() require('telescope.builtin').find_files({ find_command = find_files_with_env }) end, desc = 'Buscar arquivo' },
     { '<leader>F', function() require('telescope.builtin').find_files({ no_ignore = true, prompt_title = 'All Files' }) end, desc = 'Buscar arquivo (inclui ignorados)' },
     { '<leader>b', function() require('telescope.builtin').buffers() end, desc = 'Buffers abertos' },
     { '<leader>g', function() require('telescope').extensions.live_grep_args.live_grep_args({
@@ -34,6 +53,10 @@ return {
         "rg",
         "--hidden",
         "--no-ignore",
+        "--glob=!.env", -- segredos não aparecem nos resultados
+        "--glob=!.env.*",
+        "--glob=!auth.json",
+        "--glob=!*.pem",
         "-L",
         "--color=never",
         "--sort=path",
@@ -75,6 +98,7 @@ return {
           filesize_limit = 1,
           timeout = 200,
           msg_bg_fillchar = ' ',
+          filetype_hook = hide_secrets_preview,
         },
         sorting_strategy = 'ascending',
         mappings = {

@@ -1,6 +1,7 @@
 # dotfiles
 
 Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nativo ou no WSL2.
+Baseado nos [dotfiles da Jess Archer](https://github.com/jessarcher/dotfiles).
 
 ## Instalação
 
@@ -48,6 +49,17 @@ Configuração de zsh, Neovim, tmux, kitty, git e phpactor para Arch Linux, nati
   export PROJECTS_DIR=~/Code          # padrão: ~/projects (cdpath e scripts/t)
   export ANDROID_HOME=~/Android/Sdk   # só onde houver Android SDK
   ```
+
+- Projetos com PHP no Docker: para o nvim rodar o pint, o php-cs-fixer e o phpstan dentro do container ao salvar,
+  crie um `.nvim.lua` na raiz do projeto (já ignorado pelo `gitignore_global`):
+
+  ```lua
+  vim.g.php_docker = { service = 'php' } -- nome do serviço no compose
+  -- se o projeto não estiver no diretório padrão do container:
+  -- vim.g.php_docker = { service = 'php', workdir = '/app' }
+  ```
+
+  Abra o nvim na raiz do projeto e aceite o arquivo com `:trust` quando ele pedir. O container precisa estar no ar.
 
 ## Tema no VS Code
 
@@ -100,7 +112,6 @@ aviso `#e6bc4f` e erro `#ff4f6d`. O terminal usa as mesmas cores 0–15 do `kitt
 | `git/` | `gitconfig` e `gitignore_global` |
 | `phpactor/` | Config e templates de classe do phpactor |
 | `scripts/` | `arch-setup.sh` (pacotes) e `t` (abre ou troca de sessão tmux por projeto, via fzf) |
-| `.archive/` | Configs antigas, fora de uso, guardadas só como referência |
 
 ## Atalhos do Neovim
 

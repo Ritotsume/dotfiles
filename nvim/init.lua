@@ -1,10 +1,4 @@
---
---                            ⢸⣦⡈⠻⣿⣿⣿⣶⣄
---                            ⢸⣿⣿⣦⡈⠻⣿⣿⣿⣷⣄
---                      ⣀⣀⣀⣀⣀⣀⣼⣿⣿⣿⣿ ⠈⠻⣿⣿⣿⣷⣄
---                      ⠈⠻⣿⣿⣿⣿⣿⡿⠿⠛⠁   ⠈⠻⢿⣿⣿⣷⣄
---
--- Personal Neovim configuration of Jess Archer <jess@jessarcher.com>
+-- Ponto de entrada da config do Neovim. Plugins em lua/user/plugins/, atalhos em KEYMAPS.md.
 
 require('user.options')
 require('user.keymaps')

@@ -7,10 +7,5 @@ return {
     scope = {
       show_start = false,
     },
-    exclude = {
-      filetypes = {
-        'dashboard',
-      },
-    },
   }
 }

@@ -21,12 +21,6 @@ return {
       max_name_length = 25,
       offsets = {
         {
-          filetype = 'NvimTree',
-          text = '  Files',
-          highlight = 'StatusLine',
-          text_align = 'left',
-        },
-        {
           filetype = 'neo-tree',
           text = function()
             return ' '..vim.fn.fnamemodify(vim.fn.getcwd(), ':~')
