@@ -32,6 +32,11 @@ return {
     })
 
     -- PHP
+    vim.lsp.config('intelephense', {
+      init_options = {
+        licenceKey = vim.fn.expand('~/intelephense/licence.txt'),
+      },
+    })
     vim.lsp.enable('intelephense')
 
     -- Vue / JS / TS (usando vtsls)
