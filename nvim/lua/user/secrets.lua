@@ -4,8 +4,8 @@
 local M = {}
 
 M.patterns = {
-  -- Variáveis de ambiente (cobre o .env.local.php do Symfony)
-  '.env', '.env.*', '.envrc',
+  -- Variáveis de ambiente: .env, .env.local.php (Symfony), .envrc, abc.env, abc.env.local
+  '.env*', '*.env', '*.env.*',
   -- Tokens de gerenciadores de pacotes, git e serviços
   'auth.json', '.npmrc', '.yarnrc.yml', '.git-credentials', '.github-secret', '.netrc', '.sentryclirc',
   -- Chave privada do cofre do Symfony (config/secrets/)
