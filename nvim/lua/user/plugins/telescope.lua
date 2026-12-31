@@ -8,11 +8,10 @@ local find_files_with_env = {
   } | awk '!seen[$0]++']],
 }
 
--- Não mostra segredos no preview; os modelos sem valores reais continuam visíveis.
-local env_templates = { ['.env.example'] = true, ['.env.dist'] = true }
+-- Não mostra segredos no preview.
 local function hide_secrets_preview(filepath, bufnr, opts)
   local name = vim.fs.basename(filepath)
-  local is_env = (name == '.env' or vim.startswith(name, '.env.')) and not env_templates[name]
+  local is_env = name == '.env' or vim.startswith(name, '.env.')
   if not (is_env or name == 'auth.json' or vim.endswith(name, '.pem')) then return true end
 
   require('telescope.previewers.utils').set_preview_message(bufnr, opts.winid, 'Preview desativado: arquivo com segredos', ' ')
